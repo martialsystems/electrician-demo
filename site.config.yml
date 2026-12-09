@@ -40,8 +40,8 @@ business:
   short_name: Lantern Hill                                # short form used inside sentences
   trade: electrical company                           # used in demo notices and the privacy page
   schema_type: Electrician                            # for Google. Leave as is.
-  phone: (717) 555-0148                               # 10 digits; every call button uses it
-  email: service@lanternhillelectric.example
+  phone: (219) 207-2847                               # 10 digits; every call button uses it
+  email: Sam@martialsys.net
   license: Licensed master electricians · Fully insured # optional footer line, or ""
   address:
     street: 72 Canal Street
