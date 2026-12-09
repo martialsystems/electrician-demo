@@ -1,0 +1,487 @@
+# =====================================================================================
+#  SITE.CONFIG.YML  -  the ONE file you edit to make this website yours.
+# =====================================================================================
+#  1. Change the text after each colon.   2. Swap the pictures in /photos (same file names, or
+#  update the paths below).   3. Save, push to GitHub, and the site rebuilds in about a minute.
+#
+#  Rules of thumb
+#   * Keep the indentation (the spaces at the start of each line) exactly as it is.
+#   * Wrap text in "quotes" if it contains a colon (:) or starts with a symbol.
+#   * Lines starting with # are notes to you. They never show on the site.
+#   * You can write {phone}, {email}, {company}, {short}, {city}, {region}, {state}, {street}
+#     and {hours} inside any text.
+#     They are replaced with the values from the "business" section, so you only type them once.
+#   * Text can contain a link like [words to click](page.html). A blank line starts a new paragraph
+#     (use "text: |-" instead of "text: >-" for a field that needs one).
+#   * To add a service, review, FAQ or town, copy one "- " item and edit the copy.
+#   * No prices are shown anywhere on this template. Add your own only if the client asks.
+# =====================================================================================
+
+# ---------- 1. SITE SETTINGS ----------------------------------------------------------
+site:
+  # The public web address of the finished site, with https:// and a final slash.
+  url: https://martialsystems.github.io/electrician-demo/
+  # true  = shows "demo / fictional company" notices (for sales demos).
+  # false = a real client site: removes every demo notice.
+  demo: true
+  # Where the quote form sends requests. Leave "" and the form only shows a confirmation.
+  # Works with any form service that accepts a normal form post and returns JSON
+  # (for example Formspree or Web3Forms): paste the endpoint address they give you.
+  form_endpoint: ""
+  # Extra hidden fields some form services need, like  access_key: "your-key". Usually empty.
+  form_extra_fields: {}
+  # Show "Site by Martial Web Studios" in the footer of a real (demo: false) site.
+  show_credit: true
+
+# ---------- 2. BUSINESS ---------------------------------------------------------------
+business:
+  name: Lantern Hill Electric
+  tagline: "{city}, {region} · since 2012"     # small line under the name in the header
+  short_name: Lantern Hill                                # short form used inside sentences
+  trade: electrical company                           # used in demo notices and the privacy page
+  schema_type: Electrician                            # for Google. Leave as is.
+  phone: (717) 555-0148                               # 10 digits; every call button uses it
+  email: service@lanternhillelectric.example
+  license: Licensed master electricians · Fully insured # optional footer line, or ""
+  address:
+    street: 72 Canal Street
+    city: Fenwick Crossing
+    state: PA
+    state_full: Pennsylvania                         # written out, used in titles
+    zip: "17000"
+  hours:                                              # one line per day or group of days
+    - days: Mon – Fri
+      time: 7:00 AM – 5:00 PM
+    - days: Sat
+      time: Closed
+    - days: Sun
+      time: Closed
+  hours_note: The emergency line is answered 24 hours a day, every day of the year.
+  social:                                             # delete a line you don't use, or leave url ""
+    - label: Facebook
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: Google reviews
+      url: ""
+
+# ---------- 3. LOOK: colours and logo mark ---------------------------------------------
+theme:
+  primary: "#20242b"        # dark colour: header marks, dark bands, footer accents. Must be dark.
+  accent: "#9a5b06"         # buttons and highlights. Must be dark enough for white text.
+  accent_light: "#fbbf24"   # accent used on dark backgrounds. Optional.
+  link: ""                  # text link colour. Leave "" to use a darker accent.
+  heading_font: sans         # headline font: sans | serif | rounded (system fonts, nothing to download)
+  radius: 2                 # corner rounding in pixels: 0 = square, up to 24 = very round
+
+logo:
+  icon: bolt                # tree | gable | house | hammer | wrench | drop | bolt | leaf | snowflake | flame
+
+# ---------- 4. BUTTON AND MENU WORDS ---------------------------------------------------
+labels:
+  nav_services: Services
+  nav_process: How it works
+  nav_reviews: Reviews
+  nav_area: Service area
+  nav_faq: FAQ
+  services_heading: What we wire and install         # heading above the services
+  call_label: Call or text, 24 hours                  # tiny label above the phone number in the header
+  cta_short: Free estimate                            # header button, mobile bar, footer link
+  cta_long: Get a free estimate                       # hero button
+  cta_request: Request a free estimate                # button in the bottom banner
+  cta_dock: Estimate                                  # word on the floating contact bar
+  hours_heading: Office hours
+  address_label: "Shop and office:"
+  faq_help: "Don't see yours? Call"
+
+# ---------- 5. HOME PAGE ---------------------------------------------------------------
+home:
+  search:                                             # what Google shows
+    title: "{company} | Electrician in {city}, {region}"
+    description: >-
+      Licensed electricians in {city}, {region} since 2012. Panel upgrades, lighting, outlets,
+      EV charger installs and 24-hour emergency service. Call {phone}.
+    share_text: "Licensed electricians for panels, lighting, outlets, EV chargers and emergencies in {city}, {region}."
+
+  hero:                                               # the first screen
+    layout: overlay                                   # split = text beside the photo, overlay = text over a full-width photo
+    eyebrow: "Licensed electricians · {city}, {region}"
+    headline: Safe wiring, done to code, by electricians who keep their word.
+    intro: >-
+      Panel upgrades, lighting, outlets, EV chargers and emergency repairs from our own licensed
+      electricians. We pull the permits, explain the work in plain words, and leave the site clean.
+    highlights:                                       # three short proof points
+      - Licensed master electricians, insured
+      - Permits and inspections handled for you
+      - Emergency line answered 24 hours a day
+    photo: /photos/hero.jpg
+    photo_description: >-
+      Craftsman-style house at dusk with warmly lit windows, a lit front porch,
+      landscape uplighting on the shrubs and a curving walkway
+    photo_caption: Landscape lighting and a new porch circuit, Hawthorn Heights
+
+  at_a_glance:                                        # the strip under the hero (4 items)
+    - title: Free estimates
+      detail: In writing, before we start
+    - title: 24-hour emergencies
+      detail: A licensed electrician answers
+    - title: Permits handled
+      detail: Inspected and signed off
+    - title: Work guaranteed
+      detail: Two-year warranty on workmanship
+  services:
+    intro: >-
+      Residential electrical work for houses, condos and small shops within about 30 miles
+      of {city}. Repairs, upgrades and new installs.
+    items:                                            # each service has a photo; the last card can link to the extra page (section 6)
+      - title: Panel upgrades
+        text: >-
+          Breakers that trip, a panel that's full, or an old one that's past its time.
+          We replace and upgrade panels, label every circuit, and handle the permit.
+        photo: /photos/panel.jpg
+        photo_description: Open metal breaker panel with neatly routed wires while a gloved hand tests a circuit with an insulated screwdriver
+        anchor: panels
+      - title: Lighting and fans
+        text: >-
+          Recessed lights, new fixtures, ceiling fans, under-cabinet and outdoor lighting.
+          Dimmers and switches installed so the lights do what you expect.
+        photo: /photos/lighting.jpg
+        photo_description: Electrician on a step ladder replacing a light fixture on a living room ceiling
+        anchor: lighting
+      - title: Outlets and wiring
+        text: >-
+          Dead outlets, two-prong receptacles, kitchen and bath circuits, added outlets and
+          rewiring. We trace the problem to its source and fix the cause.
+        photo: /photos/outlets.jpg
+        photo_description: Gloved hands using pliers to connect wires in an opened outlet box in a bedroom wall
+        anchor: outlets
+      - title: EV charger installs
+        text: >-
+          A dedicated circuit and a wall-mounted charger in your garage or driveway, sized to
+          your panel. We check capacity first and tell you if your service needs an upgrade.
+        photo: /photos/ev.jpg
+        photo_description: White wall-mounted electric vehicle charger with a coiled cable in an empty garage
+        anchor: ev
+      - title: Electrical emergencies
+        text: |-
+          Sparks, burning smells, hot outlets, and power out in part of the house. We answer day or night.
+
+          [What to do before we arrive](emergency.html)
+        photo: /photos/hazard.jpg
+        photo_description: Wall outlet with black scorch marks around the lower socket and a hand holding a voltage tester pen near it
+        anchor: emergency
+    last_card:
+      title: Not sure what you need?
+      text: >-
+        Tell us what you're seeing, like "the kitchen outlets keep tripping" or "the lights dim
+        when the dryer starts," and we'll explain what it likely means. Estimates are free.
+      button: Describe the problem
+
+  band:                                               # the dark call-to-action band
+    label: Power out?
+    headline: Know what to check before you call, and what never to touch.
+    text: >-
+      Some outages are the whole street. Others are a single tripped breaker. Our checklist
+      helps you tell which, and when to stay back and call a licensed electrician.
+    button: Emergency checklist
+    photo: /photos/outage.jpg
+    photo_description: >-
+      Dark residential street at night after a storm, with wet pavement, power
+      lines overhead and a single warm window lit in one house
+
+  why:
+    label: Why {short}
+    headline: Electrical work is the wrong place to cut corners.
+    text: >-
+      We opened in {city} in 2012 with one truck and a rule: if we wouldn't wire it in our
+      own homes, we don't wire it in yours. We still answer our own phone.
+    points:
+      - title: Licensed master electricians
+        text: >-
+          Every job is led by a licensed electrician on our payroll, never a subcontractor
+          or an unlicensed helper working alone.
+      - title: Permits and inspections included
+        text: >-
+          We pull the permit and meet the inspector. You get the signed-off paperwork for
+          your records and your insurance company.
+      - title: Estimates in writing
+        text: >-
+          You see the scope and the total before work starts. If we find something unsafe
+          behind the wall, we stop and show you first.
+      - title: We clean up
+        text: >-
+          Floors covered, holes patched where we opened them, tools and debris gone when we leave.
+  process:
+    headline: From first call to the lights on
+    steps:
+      - title: Tell us what's happening
+        text: >-
+          Call, text a photo of the panel or the problem, or use the form. We ask a few
+          questions to decide what to bring.
+      - title: Get a written estimate
+        text: >-
+          Small repairs are estimated from photos. Panels, EV chargers and rewiring get a quick
+          visit. Either way it's in writing first.
+      - title: Pick a time
+        text: >-
+          We book a window that suits you. Hazards and outages jump the line.
+      - title: We do the work
+        text: >-
+          Your electrician protects floors, shuts off the right circuits, and does the work to code.
+      - title: Inspection and walk-through
+        text: >-
+          We schedule the inspection if one is needed, show you what we did, and you pay when you're happy.
+  reviews:
+    headline: What homeowners say
+    note: >-
+      Sample reviews written for this demo. A live site would show real reviews
+      with a link to where they were posted.
+    items:
+      - quote: >-
+          Half the kitchen went dark on a Sunday night. Someone answered, a licensed electrician
+          came within the hour, and he found a loose connection in the panel.
+        name: Ivan K.
+        town: Fenwick Crossing
+        job: partial power outage
+      - quote: >-
+          They upgraded our old panel and added a circuit for the garage charger in one day. The
+          inspector passed everything the same week, and they sent me the paperwork.
+        name: Marisol and Jeff D.
+        town: Hawthorn Heights
+        job: panel upgrade and charger
+      - quote: >-
+          Two-prong outlets everywhere. They replaced them room by room, patched the
+          drywall, and labeled the new breakers. The house feels safer.
+        name: Bernadette O.
+        town: Ridley Park
+        job: outlet replacement
+  service_area:
+    headline: "{city} and about 30 miles around"
+    text: >-
+      We keep our trucks close so we can reach emergencies fast. Outside these towns?
+      Call anyway and we'll tell you honestly if we can get there.
+    towns:
+      - Fenwick Crossing
+      - Hawthorn Heights
+      - Ridley Park
+      - Mercer Landing
+      - South Anselm
+      - Gorham Mills
+      - Tilden
+      - Whitmore
+      - Coldspring
+      - Larkin Ferry
+  faq:
+    headline: Questions people ask us
+    items:
+      - question: Is it an emergency?
+        answer: >-
+          Treat sparks, smoke, a burning smell, a hot or buzzing outlet or panel, or water near
+          electrical equipment as an emergency. Our [safety page](emergency.html) tells you what
+          to do while we're on the way. If there's fire, call 911 first.
+      - question: Do I need a permit?
+        answer: >-
+          Panel changes, new circuits and most rewiring need one. We pull it, schedule the
+          inspection and send you the signed-off paperwork. For small repairs it usually isn't required.
+      - question: How do you charge?
+        answer: >-
+          Defined jobs are estimated for the whole job in writing before we start. Open-ended
+          troubleshooting is by the hour with a limit we agree on first.
+      - question: Are you licensed and insured?
+        answer: >-
+          Yes. Our electricians are licensed, and the company carries liability insurance
+          and workers' coverage. We're happy to send proof for your files or your landlord.
+      - question: Can my house handle an EV charger?
+        answer: >-
+          Usually, but it depends on the panel's spare capacity. We calculate the load first
+          and tell you whether you need a small change or a service upgrade.
+      - question: Why do my breakers keep tripping?
+        answer: >-
+          A breaker trips to protect the wiring from overload or a fault. Occasional trips with
+          too many devices can be an overloaded circuit. Frequent trips, warm outlets or a burning smell are not normal. Call us.
+      - question: What if something isn't right afterward?
+        answer: >-
+          Call us. Our workmanship carries a two-year warranty, and manufacturers warrant
+          their parts. We'll come back and make it right.
+  bottom_banner:
+    headline: Get your electrical work done right.
+    text: >-
+      Free estimate in writing. Most estimates are back to you the same day.
+
+# ---------- 6. EXTRA PAGE (the third page of the site) ---------------------------------
+# This page is linked from the menu and the dark band on the home page. Rewrite it
+# for any page that helps a customer get ready, like a checklist or a how-it-works page.
+feature:
+  slug: emergency                      # page address: yoursite/<this-name>.html
+  nav_label: Emergency and safety      # word in the top menu
+  menu_label: Emergency checklist
+  title: Electrical emergency? Stay safe first
+  meta_description: >-
+    What to do in an electrical emergency while you wait: when to leave, what never to touch,
+    and what to tell us. {company}, {city}, {state}. Call {phone}.
+  intro: >-
+    With electricity, your safety comes before the repair. These steps keep you and your family
+    safe until a licensed electrician arrives.
+  call_button: Call now
+  book_button: Request a callback
+  checklist:
+    headline: Do these first
+    items:
+      - title: If you see flames, call 911
+        text: Get everyone out of the house first. Never use water on an electrical fire. Call us after the fire department says it's safe.
+      - title: Stay back from sparks and hot outlets
+        text: If an outlet, switch or panel is hot, buzzing or scorched, don't touch it, and keep children and pets away.
+      - title: Turn off the breaker only if it's safe
+        text: Switch off the affected circuit at the panel if you can reach it dry and without touching anything damaged. If you can't, leave it and call.
+      - title: Unplug what you can
+        text: Unplug devices on the affected circuit only if the outlet is cool, dry and undamaged. Otherwise leave it alone.
+      - title: Take photos from a safe distance
+        text: Pictures of the damage, the panel and any labels help us bring the right parts and help with insurance.
+    photo: /photos/hazard.jpg
+    photo_description: >-
+      Wall outlet with black scorch marks around the lower socket and a hand holding a voltage tester pen near it
+    caption: A scorched outlet means stop using it and call a licensed electrician.
+  signs:
+    headline: Call right away if you see
+    intro: "These are emergencies. Don't wait for the next business day:"
+    items:
+      - Sparks, smoke or a burning smell from an outlet, switch or panel
+      - An outlet or cord that is hot, buzzing or discolored
+      - A breaker that won't reset or keeps tripping right away
+      - A fallen or damaged wire at the house or the service entrance
+      - Water in or near the panel, outlets or fixtures
+    outro: >-
+      A fallen utility line outside is a hazard for everyone nearby. Stay far back and call the
+      power company and 911. We handle the wiring from your meter inward.
+    photo: /photos/panel.jpg
+    photo_description: Open metal breaker panel with neatly routed wires while a gloved hand tests a circuit with an insulated screwdriver
+    caption: A licensed electrician tests every circuit before the panel is closed.
+  steps:
+    headline: What happens when you call
+    intro: Here's how an emergency visit goes.
+    items:
+      - title: A person answers
+        text: You describe what's happening, and we tell you what to do and what not to touch while the electrician is on the way.
+      - title: We give you an arrival time
+        text: You get a window and the electrician's name by text, and a call if that window changes.
+      - title: Make it safe first
+        text: The electrician isolates the problem circuit and restores power to whatever can be safely turned back on.
+      - title: Explain the options
+        text: We show you what failed and what a lasting repair involves. You decide before we continue.
+      - title: Test and clean up
+        text: We test the repair, label what we touched, and clean up before we leave.
+    note:
+      title: Be careful who works on your wiring
+      text: >-
+        After storms, unfamiliar crews sometimes go door to door offering cheap electrical work.
+        Be wary of anyone who wants cash up front or won't show a license number. Unlicensed work can
+        void your insurance. A local company with a street address won't need to.
+
+# ---------- 7. REQUEST FORM PAGE ---------------------------------------------------------
+estimate:
+  title: Free electrical estimate
+  meta_description: >-
+    Request a free written estimate from {company} in {city}, {state}. Panels, lighting, outlets
+    and EV chargers. Emergency? Call {phone} any hour.
+  heading: Request a free estimate
+  intro: >-
+    Tell us what you need. An electrician will reply within one business day, usually with a few
+    questions and a time for a visit. For emergencies, call instead.
+  needs_legend: What do you need?
+  needs:                               # tap-to-choose options (value is what gets sent)
+    - Panel or breakers
+    - Lighting or ceiling fan
+    - Outlets or switches
+    - EV charger
+    - Rewiring or new circuit
+    - Troubleshooting a problem
+  selects:                             # up to two extra drop-down questions
+    - name: home
+      label: Type of property
+      options: [House, Condo or apartment, Rental property, Small shop or office]
+    - name: age
+      label: Age of the home
+      options: [Not sure, Under 20 years, 20 to 50 years, Over 50 years]
+  radios:                              # extra choose-one questions
+    - name: urgent
+      legend: Are you seeing sparks, smoke or a burning smell right now?
+      options: ["Yes", "No", Not sure]
+      default: "No"
+    - name: time
+      legend: Best time to reach you
+      options:
+        - Morning
+        - Afternoon
+        - {value: Evening, label: After 5 PM}
+        - {value: Any, label: Any time}
+      default: Any
+  note_label: What's going on?
+  note_hint: For example "the kitchen outlets trip the breaker, and I'd like a charger in the garage".
+  submit_label: Send request
+  done_title: Request received
+  done_text: Thanks. We have your request and will be in touch within one business day.
+  urgent:                              # the dark box beside the form
+    title: Sparks or a burning smell?
+    text: Stay back, keep others away and call us. If there's fire or smoke, get everyone out and call 911 first. Our emergency line is answered 24 hours a day.
+  next_steps:
+    - We reply within one business day.
+    - We estimate from photos, or visit to take a look.
+    - You get a written estimate and pick a time.
+
+# ---------- 8. CHAT HELPER ---------------------------------------------------------------
+# The little chat button answers common questions from the text below (in demo mode, no AI,
+# nothing is sent anywhere). "k" = words a visitor might type, "a" = the answer,
+# "n" = optional follow-up question ("c: true" also offers to leave contact details).
+chat:
+  greeting: Hi! Ask about panels, lighting, outlets, EV chargers, emergencies or our hours.
+  fallback: I'm not sure about that one. Leave your details below and the office will get back to you, or call {phone}.
+  leadAsk: Happy to set that up. Leave your name and a phone number or email below and the office will be in touch.
+  leadThanks: Thanks{name}! On the live site, your details would go to the office by email and an electrician would get back to you to set up your estimate.
+  noItem: I don't see "{thing}" listed on this site, so I can't answer that. Leave your details below and the office will get back to you.
+  noItemGeneric: I don't see that on this site, but the office can answer it. Leave your details below and they'll get back to you.
+  contactIntro: The office will get back to you.
+  noteHint: What's going on? For example, tripping breakers and a new charger. (300 characters max)
+  no_price: The site doesn't list a price for that. Estimates are free and in writing. Leave your details below and the office will get back to you.
+  items:                               # answers about specific services
+    - k: [panel, breaker, breakers, fuse, fuse box, service upgrade, trip, tripping, trips]
+      a: We replace and upgrade panels, label every circuit, and handle the permit. See [panel upgrades](./#panels).
+    - k: [light, lights, lighting, fan, fixture, recessed, dimmer, switch, switches]
+      a: We install recessed lights, fixtures, fans, dimmers, switches and outdoor lighting. See [lighting and fans](./#lighting).
+    - k: [outlet, outlets, receptacle, wiring, rewire, rewiring, circuit, two-prong, gfci]
+      a: We repair and add outlets and circuits, and rewire older homes. See [outlets and wiring](./#outlets).
+    - k: [ev, electric vehicle, charger, charging, garage]
+      a: We install a dedicated circuit and wall-mounted charger, after checking your panel's capacity. See [EV chargers](./#ev).
+    - k: [permit, inspection, inspector, code]
+      a: We pull permits and schedule inspections for work that needs them, and send you the signed-off paperwork.
+    - k: [estimate, quote]
+      free: true
+      a: Estimates are free and in writing, usually within one business day. You can request one on [the estimate page](estimate.html).
+      contact: true
+  answers:                             # general answers; "priority: true" is checked first
+    - priority: true
+      k: [fire, smoke, spark, sparks, sparking, burning smell, smell burning, hot outlet, buzzing, shock, shocked]
+      a: If there's fire or smoke, get everyone out and call 911. For sparks or a hot outlet, stay back, switch off the breaker only if you can do it safely, and call {phone}. See [what to do first](emergency.html).
+    - priority: true
+      k: [emergency, power out, power outage, no power, outage, blackout, urgent]
+      a: Check whether neighbors are dark too. If only your home is, call {phone}. The emergency line is answered 24 hours a day. See [the emergency checklist](emergency.html).
+    - k: [hour, open, close, saturday, sunday, weekend, when]
+      a: "The office is open {hours}. The emergency line is answered around the clock."
+      n: {q: "Want to request a free estimate?", c: true}
+    - k: [price, cost, how much, expensive, rates, hourly]
+      a: The site doesn't list prices. Estimates are free and in writing; defined jobs are priced for the whole job. See [the FAQ](./#faq).
+      n: {q: "Want a free written estimate?", c: true}
+    - k: [license, licensed, insured, insurance, warranty, guarantee]
+      a: Our electricians are licensed and the company is insured. Our workmanship carries a two-year warranty.
+      n: {q: "Want a free estimate?", c: true}
+    - k: [area, where, serve, town, miles, address, location]
+      a: We serve {city} and about 30 miles around. The shop and office are at {street}. See [service area](./#area).
+      n: {q: "Want a free estimate for your home?", c: true}
+    - k: [financ, payment, pay]
+      a: The site doesn't cover payment or financing. You pay when the work is done and you're happy. Call {phone} for more.
+    - k: [same day, how long, schedule, book, appointment]
+      a: Many repairs are same-day or next-day, and hazards go first. We book a window and text you when the electrician is on the way.
+      n: {q: "Want to request an appointment?", c: true}
+    - k: [phone, call, contact, email, text]
+      a: Call or text {phone}, or email {email}.
+    - k: [hi, hello, hey]
+      a: Hi! Got a panel, a light, an outlet or a charger to look at?
